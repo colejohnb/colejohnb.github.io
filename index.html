@@ -70,15 +70,30 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
       <a class="button" href="#work">Explore the projects</a>
     </div>
     <aside class="feature" aria-labelledby="highlight">
-      <h2 id="highlight">One cleaning rule would have erased every default.</h2>
-      <div class="metric">36,639</div>
-      <p>loans labeled as defaults in the source data</p>
-      <p class="rule">A finding from the <a href="#loan-defaults" style="color:inherit">loan default analysis</a></p>
+      <h2 id="highlight">From a neural network built from scratch to DistilBERT</h2>
+      <div class="metric">+7.34</div>
+      <p>percentage-point gain in F1 on 4,879 held-out applications</p>
+      <p class="rule"><a href="#neural-network" style="color:inherit">See the model comparison</a></p>
     </aside>
   </section>
 
   <section id="work" aria-labelledby="work-title">
     <div class="section-head"><h2 id="work-title">Selected projects</h2></div>
+    <article class="case" id="neural-network">
+      <div>
+        <h3>Building a neural network from scratch</h3>
+        <p>I implemented backpropagation in NumPy and checked the math numerically. Then I fine-tuned DistilBERT and compared both models on the same 4,879 held-out admissions records. I excluded comments that could reveal the decision.</p>
+        <p>DistilBERT caught more acceptances and made more false-positive acceptance predictions. I put the saved model behind a Flask form to verify that inference used the same preprocessing as training.</p>
+        <ul class="tags"><li>NumPy</li><li>PyTorch</li><li>Flask</li></ul>
+      </div>
+      <figure>
+        <strong>Acceptance prediction F1 score</strong>
+        <div class="bar-row"><span>NumPy neural network</span><b>58.41%</b><div class="track" aria-hidden="true"><span class="fill baseline" style="--value:58.41"></span></div></div>
+        <div class="bar-row"><span>DistilBERT</span><b>65.75%</b><div class="track" aria-hidden="true"><span class="fill" style="--value:65.75"></span></div></div>
+        <figcaption>F1 summarizes the trade-off between finding acceptances and correctly labeling them.</figcaption>
+      </figure>
+    </article>
+
     <article class="case" id="loan-defaults">
       <div>
         <h3>When data cleaning erases the outcome</h3>
@@ -96,21 +111,6 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
           <div class="track" aria-hidden="true"><span id="retained-bar" class="fill" style="--value:100"></span></div>
         </div>
         <figcaption>Dropping all incomplete rows would remove all 36,639 recorded defaults. <a href="https://www.kaggle.com/datasets/yasserh/loan-default-dataset">Source dataset</a></figcaption>
-      </figure>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Can application data predict admissions outcomes?</h3>
-        <p>I built a neural network from scratch in NumPy and fine-tuned DistilBERT. Both models were evaluated on the same 4,879 held-out records. I excluded applicant comments that could reveal the decision.</p>
-        <p>DistilBERT caught more acceptances and made more false-positive acceptance predictions. I put the saved model behind a Flask form to verify that inference used the same preprocessing as training.</p>
-        <ul class="tags"><li>NumPy</li><li>PyTorch</li><li>Flask</li></ul>
-      </div>
-      <figure>
-        <strong>Acceptance prediction F1 score</strong>
-        <div class="bar-row"><span>NumPy neural network</span><b>58.41%</b><div class="track" aria-hidden="true"><span class="fill baseline" style="--value:58.41"></span></div></div>
-        <div class="bar-row"><span>DistilBERT</span><b>65.75%</b><div class="track" aria-hidden="true"><span class="fill" style="--value:65.75"></span></div></div>
-        <figcaption>F1 summarizes the trade-off between finding acceptances and correctly labeling them.</figcaption>
       </figure>
     </article>
 
@@ -136,25 +136,25 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 
   <section id="coursework" class="archive" aria-labelledby="coursework-title">
     <div class="section-head"><h2 id="coursework-title">JHU coursework</h2><p>Modern Software Concepts in Python</p></div>
-    <details open><summary>Web, data, and deployment</summary>
+    <details open><summary>Machine learning and analytics</summary>
       <ul>
-        <li><b>Personal website.</b> Built a Flask portfolio with a shared page layout.</li>
-        <li><b>Data collection.</b> Turned saved GradCafe pages into structured records and verified extraction against the source.</li>
-        <li><b>Database analysis.</b> Loaded records into PostgreSQL and displayed SQL and ORM results in Flask.</li>
-        <li><b>Testing and documentation.</b> Tested application routes and automated checks in GitHub Actions.</li>
-        <li><b>Software assurance.</b> Tightened database permissions and verified secure query construction.</li>
-        <li><b>Background jobs.</b> Separated the dashboard and refresh worker using RabbitMQ and Docker Compose.</li>
-        <li><b>Cloud deployment.</b> Ran the dashboard on EC2 and loaded data from S3 into SageMaker.</li>
-      </ul>
-    </details>
-    <details open><summary>Analytics and machine learning</summary>
-      <ul>
-        <li><b>Data preparation.</b> Audited missing values, outliers, and the effects of cleaning choices.</li>
-        <li><b>Clustering.</b> Grouped program names by their language and compared admissions data across groups.</li>
-        <li><b>Loan dashboard.</b> Showed how missing data changes the interpretation of default rates.</li>
-        <li><b>Experiment tracking.</b> Recorded settings, inputs, and fitted models so results could be traced to a run.</li>
         <li><b>Neural network.</b> Implemented backpropagation in NumPy and verified its gradients numerically.</li>
         <li><b>Language model.</b> Compared DistilBERT with the NumPy baseline and served predictions through Flask.</li>
+        <li><b>Loan dashboard.</b> Showed how missing data changes the interpretation of default rates.</li>
+        <li><b>Experiment tracking.</b> Recorded settings, inputs, and fitted models so results could be traced to a run.</li>
+        <li><b>Clustering.</b> Grouped program names by their language and compared admissions data across groups.</li>
+        <li><b>Data preparation.</b> Audited missing values, outliers, and the effects of cleaning choices.</li>
+      </ul>
+    </details>
+    <details open><summary>Software engineering and deployment</summary>
+      <ul>
+        <li><b>Background jobs.</b> Separated the dashboard and refresh worker using RabbitMQ and Docker Compose.</li>
+        <li><b>Cloud deployment.</b> Ran the dashboard on EC2 and loaded data from S3 into SageMaker.</li>
+        <li><b>Software assurance.</b> Tightened database permissions and verified secure query construction.</li>
+        <li><b>Testing and documentation.</b> Tested application routes and automated checks in GitHub Actions.</li>
+        <li><b>Database analysis.</b> Loaded records into PostgreSQL and displayed SQL and ORM results in Flask.</li>
+        <li><b>Data collection.</b> Turned saved GradCafe pages into structured records and verified extraction against the source.</li>
+        <li><b>Personal website.</b> Built a Flask portfolio with a shared page layout.</li>
       </ul>
     </details>
   </section>

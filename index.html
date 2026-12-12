@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="John Cole’s portfolio of programming, analytics, and applied machine learning projects.">
+<title>John Cole | Programming & Analytics</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5f0;--ink:#142522;--soft:#53635e;--green:#285e4a;--rule:#ced7cf;--mint:#d8eee1;--white:#fff;--dark:#142d27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,sans-serif}
+a{color:var(--green);text-underline-offset:.24em}
+a:hover{color:#102d24}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2e7960;outline-offset:5px}
+.wrap{width:min(1120px,calc(100% - 4rem));margin-inline:auto}
+.skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.55rem 1rem;z-index:2}.skip:focus{top:1rem}
+header{border-bottom:1px solid var(--rule)}
+header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
+header a,footer a{font-weight:650;text-decoration:none} header a:hover,footer a:hover{text-decoration:underline} .brand{color:var(--ink);font-size:1.2rem}
+nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.94rem}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1.8rem,6vw,6rem);align-items:center;padding-block:clamp(3.8rem,9vw,7.5rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.04;font-weight:400;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(3.15rem,7vw,6.35rem);max-width:9.5ch}
+h1 span{color:var(--green)} h2{font-size:clamp(2.5rem,5vw,4.15rem)} h3{font-size:clamp(1.85rem,3.3vw,2.85rem)}
+p{margin:0 0 1rem}.hero p{color:var(--soft);max-width:43ch;font-size:1.125rem;margin:1.4rem 0 1.65rem}
+.button{display:inline-block;background:var(--dark);color:white;padding:.62rem 1.12rem;font-weight:650;text-decoration:none;border-radius:5px}.button:hover{color:white;background:var(--green)}
+.feature{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.4rem,4vw,2.35rem);background:var(--dark);color:var(--mint);border-radius:8px}
+.feature h2{font:600 1.05rem/1.45 system-ui;letter-spacing:0;color:white;max-width:26ch}
+.feature .metric{font:clamp(3.1rem,6.5vw,5rem)/1 Georgia,serif;letter-spacing:-.06em;margin:1rem 0 .65rem}
+.feature p{color:var(--mint);font-size:.94rem;margin:0}.feature .rule{border-top:1px solid #527267;margin-top:1.3rem;padding-top:1rem}
+.section-head{border-top:1px solid var(--rule);padding-top:1.4rem;margin-bottom:1.55rem}
+.section-head p{color:var(--soft);margin:.65rem 0 0}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,6vw,5rem);align-items:center;border-bottom:1px solid var(--rule);padding:2rem 0 2.6rem}
+.case h3{margin-bottom:.78rem;max-width:22ch}.case p,.about p{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:1rem 0 0}
+.tags li{border:1px solid var(--rule);border-radius:100px;padding:.16rem .65rem;font-size:.875rem}
+figure{margin:0;background:white;border:1px solid var(--rule);padding:1.2rem 1.4rem;border-radius:8px;min-width:0}
+figure strong{display:block;font-size:1.02rem}
+figcaption{color:var(--soft);font-size:.9rem;margin-top:.85rem}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .7rem;margin-top:.72rem;font-size:.93rem}
+.track{grid-column:1/-1;background:#e8eee8;height:.55rem;border-radius:99px}.fill{display:block;background:var(--green);height:100%;border-radius:inherit;width:calc(var(--value)*1%)}.fill.baseline{background:#779b8b}
+.switch{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.switch button{border:1px solid var(--rule);border-radius:5px;background:white;color:var(--green);font:650 .875rem/1.3 system-ui;padding:.34rem .58rem;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:white}
+.flow{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;gap:.5rem;margin:.85rem 0 0}
+.flow li{background:#edf4ef;padding:.7rem;font-size:.925rem;border-radius:4px}
+.archive,.about{padding-top:clamp(3.1rem,7vw,5.8rem)}
+.archive .section-head,.about .section-head{border:0;padding:0}
+.archive details{border-top:1px solid var(--rule);padding:.9rem 0}.archive details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;color:var(--green)}
+.archive ul{margin:.6rem 0 .15rem;padding-left:1.3rem}.archive li{padding:.24rem .15rem}
+.about p{max-width:68ch}footer{margin-top:clamp(2.8rem,7vw,5rem);border-top:1px solid var(--rule)}
+@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.hero,.case{grid-template-columns:1fr}.hero{padding-block:3rem}.case{padding-block:1.6rem}nav{gap:.65rem 1rem}.feature{min-height:12rem}}
+@media(max-width:380px){header .wrap{align-items:flex-start;flex-direction:column;padding-block:.65rem;gap:.3rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#main">John Cole</a>
+    <nav aria-label="Main navigation"><a href="#work">Case studies</a><a href="#coursework">Coursework</a><a href="#about">About</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">Programming <span>&amp; Analytics</span></h1>
+      <p>I lead operations teams and build software to answer practical questions about data, decisions, and how work gets done.</p>
+      <a class="button" href="#work">Explore the projects</a>
+    </div>
+    <aside class="feature" aria-labelledby="highlight">
+      <h2 id="highlight">One cleaning rule would have erased every default.</h2>
+      <div class="metric">36,639</div>
+      <p>loans labeled as defaults in the source data</p>
+      <p class="rule">A finding from the <a href="#loan-defaults" style="color:inherit">loan default analysis</a></p>
+    </aside>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="section-head"><h2 id="work-title">Selected projects</h2></div>
+    <article class="case" id="loan-defaults">
+      <div>
+        <h3>When data cleaning erases the outcome</h3>
+        <p>I built a dashboard to explore default rates in a dataset of 148,670 loans. Interest-rate spread was missing for every record labeled as a default and present for every other record.</p>
+        <p>I checked the original file and compared cleaning rules before interpreting borrower-level trends. The dataset captures one year and its collection process is unclear, so the result describes this dataset.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>Dash</li></ul>
+      </div>
+      <figure>
+        <strong>Default records retained</strong>
+        <div class="switch" aria-label="Data cleaning rule">
+          <button type="button" data-rule="original" aria-pressed="true">Original data</button>
+          <button type="button" data-rule="complete" aria-pressed="false">Complete records only</button>
+        </div>
+        <div class="bar-row" aria-live="polite"><span id="retained-label">Original data</span><b id="retained-count">36,639 / 36,639</b>
+          <div class="track" aria-hidden="true"><span id="retained-bar" class="fill" style="--value:100"></span></div>
+        </div>
+        <figcaption>Dropping all incomplete rows would remove all 36,639 recorded defaults. <a href="https://www.kaggle.com/datasets/yasserh/loan-default-dataset">Source dataset</a></figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Can application data predict admissions outcomes?</h3>
+        <p>I built a neural network from scratch in NumPy and fine-tuned DistilBERT. Both models were evaluated on the same 4,879 held-out records. I excluded applicant comments that could reveal the decision.</p>
+        <p>DistilBERT caught more acceptances and made more false-positive acceptance predictions. I put the saved model behind a Flask form to verify that inference used the same preprocessing as training.</p>
+        <ul class="tags"><li>NumPy</li><li>PyTorch</li><li>Flask</li></ul>
+      </div>
+      <figure>
+        <strong>Acceptance prediction F1 score</strong>
+        <div class="bar-row"><span>NumPy neural network</span><b>58.41%</b><div class="track" aria-hidden="true"><span class="fill baseline" style="--value:58.41"></span></div></div>
+        <div class="bar-row"><span>DistilBERT</span><b>65.75%</b><div class="track" aria-hidden="true"><span class="fill" style="--value:65.75"></span></div></div>
+        <figcaption>F1 summarizes the trade-off between finding acceptances and correctly labeling them.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Keeping a dashboard responsive during data updates</h3>
+        <p>I built a graduate admissions dashboard in Flask and moved slow data refreshes into a background worker. The web app queues the request and the worker handles collection and database updates.</p>
+        <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
+        <ul class="tags"><li>PostgreSQL</li><li>RabbitMQ</li><li>Docker Compose</li><li>AWS</li></ul>
+      </div>
+      <figure>
+        <strong>What happens when someone requests a refresh?</strong>
+        <ol class="flow">
+          <li><b>Flask</b><br>Accepts the request</li>
+          <li><b>RabbitMQ</b><br>Queues the job</li>
+          <li><b>Python worker</b><br>Processes the update</li>
+          <li><b>PostgreSQL</b><br>Stores the updated records</li>
+        </ol>
+        <figcaption>The dashboard can respond while the refresh runs in the background.</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="coursework" class="archive" aria-labelledby="coursework-title">
+    <div class="section-head"><h2 id="coursework-title">JHU coursework</h2><p>Modern Software Concepts in Python</p></div>
+    <details open><summary>Web, data, and deployment</summary>
+      <ul>
+        <li><b>Personal website.</b> Built a Flask portfolio with a shared page layout.</li>
+        <li><b>Data collection.</b> Turned saved GradCafe pages into structured records and verified extraction against the source.</li>
+        <li><b>Database analysis.</b> Loaded records into PostgreSQL and displayed SQL and ORM results in Flask.</li>
+        <li><b>Testing and documentation.</b> Tested application routes and automated checks in GitHub Actions.</li>
+        <li><b>Software assurance.</b> Tightened database permissions and verified secure query construction.</li>
+        <li><b>Background jobs.</b> Separated the dashboard and refresh worker using RabbitMQ and Docker Compose.</li>
+        <li><b>Cloud deployment.</b> Ran the dashboard on EC2 and loaded data from S3 into SageMaker.</li>
+      </ul>
+    </details>
+    <details open><summary>Analytics and machine learning</summary>
+      <ul>
+        <li><b>Data preparation.</b> Audited missing values, outliers, and the effects of cleaning choices.</li>
+        <li><b>Clustering.</b> Grouped program names by their language and compared admissions data across groups.</li>
+        <li><b>Loan dashboard.</b> Showed how missing data changes the interpretation of default rates.</li>
+        <li><b>Experiment tracking.</b> Recorded settings, inputs, and fitted models so results could be traced to a run.</li>
+        <li><b>Neural network.</b> Implemented backpropagation in NumPy and verified its gradients numerically.</li>
+        <li><b>Language model.</b> Compared DistilBERT with the NumPy baseline and served predictions through Flask.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="section-head"><h2 id="about-title">About John</h2></div>
+    <p>I’m an operations and analytics leader with experience in consumer finance and insurance. I earned an M.S. in Applied Economics from Johns Hopkins and studied Python software development there. I’m interested in how careful analysis and reliable software can improve the decisions operations teams make every day.</p>
+    <a href="https://github.com/colejohnb">GitHub profile</a>
+  </section>
+</main>
+<footer><div class="wrap"><span>John Cole</span><a href="#main">Back to top</a></div></footer>
+<script>
+const cleaningRules = {
+  original: { label: "Original data", count: "36,639 / 36,639", percent: 100 },
+  complete: { label: "Complete records only", count: "0 / 36,639", percent: 0 }
+};
+const buttons = document.querySelectorAll("[data-rule]");
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const rule = cleaningRules[button.dataset.rule];
+    document.getElementById("retained-label").textContent = rule.label;
+    document.getElementById("retained-count").textContent = rule.count;
+    document.getElementById("retained-bar").style.setProperty("--value", rule.percent);
+    for (const item of buttons) {
+      item.setAttribute("aria-pressed", String(item === button));
+    }
+  });
+}
+</script>
+</body>
+</html>

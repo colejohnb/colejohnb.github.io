@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore recorded defaults in a historical loan dataset by region, age, and loan amount. Compare the impact of different missing-data rules.">
+<title>Loan Default Explorer | John Cole</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5f0;--ink:#142522;--soft:#4c5d56;--green:#285e4a;--rule:#ccd7cf;--mint:#d8eee1;--dark:#142d27}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1100px,calc(100% - 3rem));margin:auto}a{color:var(--green);text-underline-offset:.23em}
+:focus-visible{outline:3px solid #2e7960;outline-offset:4px}
+header{border-bottom:1px solid var(--rule)}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:62px}
+header a{font-weight:700;text-decoration:none}header a:first-child{color:var(--ink);font-size:1.1rem}header a:hover{text-decoration:underline}
+.hero{padding:clamp(2.3rem,6vw,4.5rem) 0 2rem}
+h1,h2{font:400 clamp(2.25rem,6vw,4.8rem)/1.02 Georgia,serif;letter-spacing:-.04em;margin:0 0 .7rem}
+h2{font-size:clamp(1.7rem,3.5vw,2.6rem)}p{margin:0 0 .9rem;color:var(--soft)}.hero p{max-width:63ch;font-size:1.12rem}
+section{background:white;border:1px solid var(--rule);border-radius:8px;padding:clamp(1rem,3.25vw,2rem);margin:0 0 1.3rem}
+.controls{display:flex;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+label{display:block;font-weight:700;margin-bottom:.28rem}select{display:block;max-width:100%;font:inherit;color:inherit;background:white;border:1px solid #82968a;border-radius:5px;padding:.42rem 2rem .42rem .65rem}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:separate;border-spacing:.35rem;table-layout:fixed;min-width:540px}
+th,td{padding:.42rem .28rem;text-align:center}thead th{font-size:.89rem;color:var(--soft)}th[scope=row]{font-size:.9rem}td{border:1px solid var(--rule);border-radius:5px;background:#f5f7f4}td strong{display:block;font-size:1.06rem}td span{font-size:.81rem}td[data-visible="true"]{background:color-mix(in srgb,var(--mint) calc(var(--rate)*1%),white);border-color:#b7cbbd}
+.note{font-size:.9rem;margin:.7rem 0 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#507065;border-radius:7px;overflow:hidden;margin-top:1rem}
+.metrics div{padding:.85rem 1rem;background:var(--dark);color:var(--mint)}.metrics dt{font-size:.86rem}.metrics dd{margin:.25rem 0 0;color:white;font:clamp(1.3rem,4vw,2.4rem)/1 Georgia,serif}
+footer{margin-top:2.7rem;border-top:1px solid var(--rule)}footer .wrap{font-size:.94rem;color:var(--soft)}
+@media(max-width:520px){.wrap{width:calc(100% - 1.5rem)}.metrics div{padding:.6rem .48rem}}
+</style>
+<script src="data.js" defer></script>
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><a href="../">John Cole</a><a href="../#loan-defaults">Portfolio case study</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Loan Default Explorer</h1>
+    <p>Compare recorded default rates across borrower groups in a public dataset of 148,670 loan records from 2019. See how excluding incomplete records changes the result.</p>
+  </div>
+  <section aria-labelledby="segments-title">
+    <h2 id="segments-title">Explore borrower groups</h2>
+    <p>Choose a region to compare default rates by age and loan amount. The amount bands use quartiles calculated across the full dataset.</p>
+    <div class="controls"><div><label for="region">Region</label><select id="region"></select></div></div>
+    <p id="region-status" aria-live="polite"></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Default rates table">
+      <table aria-label="Recorded default rates by age and loan amount">
+        <thead><tr><th scope="col">Age</th><th scope="col">Q1 · Lowest</th><th scope="col">Q2</th><th scope="col">Q3</th><th scope="col">Q4 · Highest</th></tr></thead>
+        <tbody id="segments"></tbody>
+      </table>
+    </div>
+    <p class="note">Each cell shows the default rate and the number of defaults out of all records in that group. Groups with fewer than 100 records are hidden. The table excludes records with missing ages.</p>
+  </section>
+  <section aria-labelledby="rules-title">
+    <h2 id="rules-title">See what changes when records are excluded</h2>
+    <p>These rules apply to the full dataset, independent of the region filter above.</p>
+    <label for="rule">Records to include</label><select id="rule"></select>
+    <dl class="metrics" aria-live="polite">
+      <div><dt>Records retained</dt><dd id="count"></dd></div>
+      <div><dt>Defaults retained</dt><dd id="defaults"></dd></div>
+      <div><dt>Default rate</dt><dd id="rate"></dd></div>
+    </dl>
+    <p class="note">Interest-rate spread was missing for every record labeled as a default. Requiring every field to be present therefore removes all recorded defaults.</p>
+  </section>
+  <section aria-labelledby="data-title">
+    <h2 id="data-title">About the data</h2>
+    <p>Rates describe observed groups in this dataset. The source doesn’t establish how the loans were sampled or when defaults were measured, so it can’t establish what causes defaults or predict an individual borrower’s outcome.</p>
+    <a href="https://www.kaggle.com/datasets/yasserh/loan-default-dataset">Source dataset</a>
+  </section>
+  <noscript><p>Enable JavaScript to use the region and record filters.</p></noscript>
+</main>
+<footer><div class="wrap"><span>John Cole</span><a href="https://github.com/colejohnb/colejohnb.github.io/tree/main/loan-defaults">Dashboard source</a></div></footer>
+</body>
+</html>

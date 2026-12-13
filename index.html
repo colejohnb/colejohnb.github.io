@@ -47,6 +47,7 @@ figcaption{color:var(--soft);font-size:.9rem;margin-top:.85rem}
 .flow li{background:#edf4ef;padding:.7rem;font-size:.925rem;border-radius:4px}
 .archive,.about{padding-top:clamp(3.1rem,7vw,5.8rem)}
 .archive .section-head,.about .section-head{border:0;padding:0}
+.archive h3{font-size:clamp(1.6rem,3.4vw,2.35rem);margin:1.5rem 0 .65rem}.archive h3+p{color:var(--soft)}
 .archive details{border-top:1px solid var(--rule);padding:.9rem 0}.archive details:last-child{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;font-weight:700;color:var(--green)}
 .archive ul{margin:.6rem 0 .15rem;padding-left:1.3rem}.archive li{padding:.24rem .15rem}
@@ -157,7 +158,15 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
   </section>
 
   <section id="coursework" class="archive" aria-labelledby="coursework-title">
-    <div class="section-head"><h2 id="coursework-title">JHU coursework</h2><p>Modern Software Concepts in Python. Course source links require access to the private GitHub repository.</p></div>
+    <div class="section-head"><h2 id="coursework-title">JHU coursework</h2></div>
+    <h3 id="economics">M.S. in Applied Economics</h3>
+    <p>The Johns Hopkins program pairs economic theory with statistical analysis of real-world data.</p>
+    <ul>
+      <li><b>Economic reasoning.</b> How consumers and firms respond to incentives, how markets set prices, and how changes in employment and inflation affect the broader economy.</li>
+      <li><b>Quantitative analysis.</b> How to use data and statistical models to evaluate economic questions and inform decisions.</li>
+    </ul>
+    <h3 id="software-coursework">Modern Software Concepts in Python</h3>
+    <p>Course source links require access to the private GitHub repository.</p>
     <details open><summary>Machine learning and analytics</summary>
       <ul>
         <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_12">Neural network</a>.</b> Implemented backpropagation in NumPy and verified its gradients numerically.</li>

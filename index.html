@@ -33,6 +33,7 @@ p{margin:0 0 1rem}.hero p{color:var(--soft);max-width:43ch;font-size:1.125rem;ma
 .case{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,6vw,5rem);align-items:center;border-bottom:1px solid var(--rule);padding:2rem 0 2.6rem}
 .case h3{margin-bottom:.78rem;max-width:22ch}.case p,.about p{color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:1rem 0 0}
+.project-links{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.94rem;margin:.45rem 0;color:var(--soft)}
 .tags li{border:1px solid var(--rule);border-radius:100px;padding:.16rem .65rem;font-size:.875rem}
 figure{margin:0;background:white;border:1px solid var(--rule);padding:1.2rem 1.4rem;border-radius:8px;min-width:0}
 figure strong{display:block;font-size:1.02rem}
@@ -59,7 +60,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 <header>
   <div class="wrap">
     <a class="brand" href="#main">John Cole</a>
-    <nav aria-label="Main navigation"><a href="#work">Case studies</a><a href="#coursework">Coursework</a><a href="#source">Source</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Case studies</a><a href="#coursework">Coursework</a><a href="#about">About</a></nav>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -84,6 +85,16 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
         <h3>Building a neural network from scratch</h3>
         <p>I implemented backpropagation in NumPy and checked the math numerically. Then I fine-tuned DistilBERT and compared both models on the same 4,879 held-out admissions records. I excluded comments that could reveal the decision.</p>
         <p>DistilBERT caught more acceptances and made more false-positive acceptance predictions. I put the saved model behind a Flask form to verify that inference used the same preprocessing as training.</p>
+        <p class="project-links">
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_12/README.md">NumPy project README (private)</a>
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_12/neural_network.py">NumPy model code (private)</a>
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_12/requirements.txt">NumPy requirements (private)</a>
+        </p>
+        <p class="project-links">
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_13/README.md">DistilBERT README (private)</a>
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_13/train_model.py">DistilBERT training code (private)</a>
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_13/requirements.txt">DistilBERT requirements (private)</a>
+        </p>
         <ul class="tags"><li>NumPy</li><li>PyTorch</li><li>Flask</li></ul>
       </div>
       <figure>
@@ -100,6 +111,10 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
         <p>I built a dashboard to explore default rates in a dataset of 148,670 loans. Interest-rate spread was missing for every record labeled as a default and present for every other record.</p>
         <p>I checked the original file and compared cleaning rules before interpreting borrower-level trends. The dataset captures one year and its collection process is unclear, so the result describes this dataset.</p>
         <p><a class="button" href="loan-defaults/">Open the Loan Default Explorer</a></p>
+        <p class="project-links">
+          <a href="https://github.com/colejohnb/colejohnb.github.io/tree/main/loan-defaults">Dashboard source</a>
+          <a href="https://github.com/colejohnb/colejohnb.github.io/blob/main/README.md#loan-default-explorer">Dashboard README</a>
+        </p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>Dash</li></ul>
       </div>
       <figure>
@@ -120,6 +135,11 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
         <h3>Keeping a dashboard responsive during data updates</h3>
         <p>I built a graduate admissions dashboard in Flask and moved slow data refreshes into a background worker. The web app queues the request and the worker handles collection and database updates.</p>
         <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
+        <p class="project-links">
+          <a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_6">App and worker source (private)</a>
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_6/README.md">Docker Compose README (private)</a>
+          <a href="https://github.com/colejohnb/jhu_software_concepts/blob/main/module_7/ec2/EC2_DEPLOYMENT.md">EC2 deployment guide (private)</a>
+        </p>
         <ul class="tags"><li>PostgreSQL</li><li>RabbitMQ</li><li>Docker Compose</li><li>AWS</li></ul>
       </div>
       <figure>
@@ -136,38 +156,34 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
   </section>
 
   <section id="coursework" class="archive" aria-labelledby="coursework-title">
-    <div class="section-head"><h2 id="coursework-title">JHU coursework</h2><p>Modern Software Concepts in Python</p></div>
+    <div class="section-head"><h2 id="coursework-title">JHU coursework</h2><p>Modern Software Concepts in Python. Course source links require access to the private GitHub repository.</p></div>
     <details open><summary>Machine learning and analytics</summary>
       <ul>
-        <li><b>Neural network.</b> Implemented backpropagation in NumPy and verified its gradients numerically.</li>
-        <li><b>Language model.</b> Compared DistilBERT with the NumPy baseline and served predictions through Flask.</li>
-        <li><b>Loan dashboard.</b> Showed how missing data changes the interpretation of default rates.</li>
-        <li><b>Experiment tracking.</b> Recorded settings, inputs, and fitted models so results could be traced to a run.</li>
-        <li><b>Clustering.</b> Grouped program names by their language and compared admissions data across groups.</li>
-        <li><b>Data preparation.</b> Audited missing values, outliers, and the effects of cleaning choices.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_12">Neural network</a>.</b> Implemented backpropagation in NumPy and verified its gradients numerically.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_13">Language model</a>.</b> Compared DistilBERT with the NumPy baseline and served predictions through Flask.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_10">Loan dashboard</a>.</b> Showed how missing data changes the interpretation of default rates.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_11">Experiment tracking</a>.</b> Recorded settings, inputs, and fitted models so results could be traced to a run.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_9">Clustering</a>.</b> Grouped program names by their language and compared admissions data across groups.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_8">Data preparation</a>.</b> Audited missing values, outliers, and the effects of cleaning choices.</li>
       </ul>
     </details>
     <details open><summary>Software engineering and deployment</summary>
       <ul>
-        <li><b>Background jobs.</b> Separated the dashboard and refresh worker using RabbitMQ and Docker Compose.</li>
-        <li><b>Cloud deployment.</b> Ran the dashboard on EC2 and loaded data from S3 into SageMaker.</li>
-        <li><b>Software assurance.</b> Tightened database permissions and verified secure query construction.</li>
-        <li><b>Testing and documentation.</b> Tested application routes and automated checks in GitHub Actions.</li>
-        <li><b>Database analysis.</b> Loaded records into PostgreSQL and displayed SQL and ORM results in Flask.</li>
-        <li><b>Data collection.</b> Turned saved GradCafe pages into structured records and verified extraction against the source.</li>
-        <li><b>Personal website.</b> Built a Flask portfolio with a shared page layout.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_6">Background jobs</a>.</b> Separated the dashboard and refresh worker using RabbitMQ and Docker Compose.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_7">Cloud deployment</a>.</b> Ran the dashboard on EC2 and loaded data from S3 into SageMaker.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_5">Software assurance</a>.</b> Tightened database permissions and verified secure query construction.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_4">Testing and documentation</a>.</b> Tested application routes and automated checks in GitHub Actions.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_3">Database analysis</a>.</b> Loaded records into PostgreSQL and displayed SQL and ORM results in Flask.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_2">Data collection</a>.</b> Turned saved GradCafe pages into structured records and verified extraction against the source.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu_software_concepts/tree/main/module_1">Personal website</a>.</b> Built a Flask portfolio with a shared page layout. This public website runs in a browser without installing packages.
+          <div class="project-links">
+            <a href="https://github.com/colejohnb/colejohnb.github.io">Public portfolio repository</a>
+            <a href="https://github.com/colejohnb/colejohnb.github.io/blob/main/README.md">Portfolio README</a>
+            <a href="https://github.com/colejohnb/colejohnb.github.io/blob/main/index.html">Portfolio site source</a>
+          </div>
+        </li>
       </ul>
     </details>
-  </section>
-
-  <section id="source" class="about" aria-labelledby="source-title">
-    <div class="section-head"><h2 id="source-title">Source and documentation</h2></div>
-    <p>The portfolio and its interactive loan chart run in a browser with HTML, CSS, and JavaScript. Open <code>index.html</code> to run a local copy. No packages or build step are required.</p>
-    <ul>
-      <li><a href="https://github.com/colejohnb/colejohnb.github.io">Public portfolio repository</a></li>
-      <li><a href="https://github.com/colejohnb/colejohnb.github.io/blob/main/README.md">README and local setup</a></li>
-      <li><a href="https://github.com/colejohnb/colejohnb.github.io/blob/main/index.html">Website and interactive chart source</a></li>
-    </ul>
   </section>
 
   <section id="about" class="about" aria-labelledby="about-title">

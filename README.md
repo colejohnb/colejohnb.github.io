@@ -1,4 +1,4 @@
-# John Cole | Programming & Analytics
+# John Cole | Operations Strategy & Analytics
 
 [Open the live portfolio](https://colejohnb.github.io/)
 

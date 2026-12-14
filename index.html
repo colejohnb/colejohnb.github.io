@@ -96,7 +96,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 
     <article class="case" id="loan-defaults">
       <div>
-        <h3>When data cleaning erases the outcome</h3>
+        <h3>Building a dashboard to explore loan defaults</h3>
         <p>I built a dashboard to explore default rates in a dataset of 148,670 loans. Interest-rate spread was missing for every record labeled as a default and present for every other record.</p>
         <p>I checked the original file and compared cleaning rules before interpreting borrower-level trends. The dataset captures one year and its collection process is unclear, so the result describes this dataset.</p>
         <p><a class="button" href="loan-defaults/">Open the Loan Default Explorer</a></p>
@@ -122,7 +122,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 
     <article class="case">
       <div>
-        <h3>Keeping a dashboard responsive during data updates</h3>
+        <h3>Running dashboard data refreshes in the background</h3>
         <p>I built a graduate admissions dashboard in Flask and moved slow data refreshes into a background worker. The web app queues the request and the worker handles collection and database updates.</p>
         <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
         <p class="project-links">

@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2e
 .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.55rem 1rem;z-index:2}.skip:focus{top:1rem}
 header{border-bottom:1px solid var(--rule)}
 header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
-header a,footer a{font-weight:650;text-decoration:none} header a:hover,footer a:hover{text-decoration:underline} .brand{color:var(--ink);font-size:1.2rem}
+header a,footer a{font-weight:650;text-decoration:none} header a:hover,footer a:hover{text-decoration:underline}
 nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.94rem}
 .hero{padding-block:clamp(3rem,7vw,5.5rem)}
 h1,h2,h3{font-family:Georgia,serif;line-height:1.04;font-weight:400;margin:0;letter-spacing:-.035em}
@@ -49,14 +49,12 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 .archive ul{margin:.6rem 0 .15rem;padding-left:1.3rem}.archive li{padding:.24rem .15rem}
 .about p{max-width:68ch}footer{margin-top:clamp(2.8rem,7vw,5rem);border-top:1px solid var(--rule)}
 @media(max-width:700px){.wrap{width:calc(100% - 2rem)}.case{grid-template-columns:1fr;padding-block:1.6rem}nav{gap:.65rem 1rem}}
-@media(max-width:380px){header .wrap{align-items:flex-start;flex-direction:column;padding-block:.65rem;gap:.3rem}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="#main">John Cole</a>
     <nav aria-label="Main navigation"><a href="#work">Case studies</a><a href="#coursework">Coursework</a><a href="#about">About</a></nav>
   </div>
 </header>

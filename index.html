@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="John Cole’s portfolio of operations strategy, analytics, and applied machine learning projects.">
+<meta name="description" content="John Cole’s portfolio of operations strategy, analytics, and applied machine learning projects, informed by experience in insurtech and fintech.">
 <title>John Cole | Operations Strategy & Analytics</title>
 <style>
-:root{color-scheme:light;--paper:#f5f5f0;--ink:#142522;--soft:#53635e;--green:#285e4a;--rule:#ced7cf;--mint:#d8eee1;--white:#fff;--dark:#142d27}
+:root{color-scheme:light;--paper:#f5f5f0;--ink:#142522;--soft:#53635e;--green:#285e4a;--rule:#ced7cf;--white:#fff;--dark:#142d27}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,sans-serif}
 a{color:var(--green);text-underline-offset:.24em}
@@ -18,16 +18,12 @@ header{border-bottom:1px solid var(--rule)}
 header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
 header a,footer a{font-weight:650;text-decoration:none} header a:hover,footer a:hover{text-decoration:underline} .brand{color:var(--ink);font-size:1.2rem}
 nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.94rem}
-.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1.8rem,6vw,6rem);align-items:center;padding-block:clamp(3.8rem,9vw,7.5rem)}
+.hero{padding-block:clamp(3rem,7vw,5.5rem)}
 h1,h2,h3{font-family:Georgia,serif;line-height:1.04;font-weight:400;margin:0;letter-spacing:-.035em}
-h1{font-size:clamp(3.15rem,7vw,6.35rem);max-width:12ch}
+h1{font-size:clamp(3.15rem,7vw,6.35rem);max-width:23ch}
 h1 span{color:var(--green)} h2{font-size:clamp(2.5rem,5vw,4.15rem)} h3{font-size:clamp(1.85rem,3.3vw,2.85rem)}
-p{margin:0 0 1rem}.hero p{color:var(--soft);max-width:43ch;font-size:1.125rem;margin:1.4rem 0 1.65rem}
+p{margin:0 0 1rem}.hero p{color:var(--soft);max-width:62ch;font-size:1.125rem;margin:1.4rem 0 1.65rem}
 .button{display:inline-block;background:var(--dark);color:white;padding:.62rem 1.12rem;font-weight:650;text-decoration:none;border-radius:5px}.button:hover{color:white;background:var(--green)}
-.feature{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.4rem,4vw,2.35rem);background:var(--dark);color:var(--mint);border-radius:8px}
-.feature h2{font:600 1.05rem/1.45 system-ui;letter-spacing:0;color:white;max-width:26ch}
-.feature .metric{font:clamp(3.1rem,6.5vw,5rem)/1 Georgia,serif;letter-spacing:-.06em;margin:1rem 0 .65rem}
-.feature p{color:var(--mint);font-size:.94rem;margin:0}.feature .rule{border-top:1px solid #527267;margin-top:1.3rem;padding-top:1rem}
 .section-head{border-top:1px solid var(--rule);padding-top:1.4rem;margin-bottom:1.55rem}
 .section-head p{color:var(--soft);margin:.65rem 0 0}
 .case{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,6vw,5rem);align-items:center;border-bottom:1px solid var(--rule);padding:2rem 0 2.6rem}
@@ -52,7 +48,7 @@ figcaption{color:var(--soft);font-size:.9rem;margin-top:.85rem}
 summary{cursor:pointer;font-weight:700;color:var(--green)}
 .archive ul{margin:.6rem 0 .15rem;padding-left:1.3rem}.archive li{padding:.24rem .15rem}
 .about p{max-width:68ch}footer{margin-top:clamp(2.8rem,7vw,5rem);border-top:1px solid var(--rule)}
-@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.hero,.case{grid-template-columns:1fr}.hero{padding-block:3rem}.case{padding-block:1.6rem}nav{gap:.65rem 1rem}.feature{min-height:12rem}}
+@media(max-width:700px){.wrap{width:calc(100% - 2rem)}.case{grid-template-columns:1fr;padding-block:1.6rem}nav{gap:.65rem 1rem}}
 @media(max-width:380px){header .wrap{align-items:flex-start;flex-direction:column;padding-block:.65rem;gap:.3rem}}
 </style>
 </head>
@@ -66,18 +62,9 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 </header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="title">
-    <div>
-      <h1 id="title">Operations Strategy <span>&amp; Analytics</span></h1>
-      <p>I lead partner operations in insurance and previously held operations strategy leadership roles at OppFi and in Capital One’s Consumer Bank and Consumer Credit Cards businesses. Earlier in my career, I worked in heavy industrial energy and served as a U.S. Army engineer officer in the 82d Airborne Division.</p>
-      <p>These projects show how I use analytics and software to understand performance, test assumptions, and build tools teams can use.</p>
-      <a class="button" href="#work">Explore the projects</a>
-    </div>
-    <aside class="feature" aria-labelledby="highlight">
-      <h2 id="highlight">From a neural network built from scratch to DistilBERT</h2>
-      <div class="metric">+7.34</div>
-      <p>percentage-point gain in F1 on 4,879 held-out applications</p>
-      <p class="rule"><a href="#neural-network" style="color:inherit">See the model comparison</a></p>
-    </aside>
+    <h1 id="title">Operations Strategy <span>&amp; Analytics</span></h1>
+    <p>I lead partner operations at Ethos in insurtech and previously led operations strategy at OppFi in fintech and at Capital One in consumer banking and credit cards.</p>
+    <a href="#work">Explore the projects</a>
   </section>
 
   <section id="work" aria-labelledby="work-title">
@@ -202,6 +189,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
   <section id="about" class="about" aria-labelledby="about-title">
     <div class="section-head"><h2 id="about-title">About John</h2></div>
     <p>I earned an M.S. in Applied Economics from Johns Hopkins and studied Python software development there. I’m interested in how careful analysis and reliable software can improve the decisions operations teams make every day.</p>
+    <p>Earlier in my career, I worked in heavy industrial energy and served as a U.S. Army engineer officer in the 82d Airborne Division.</p>
     <a href="https://github.com/colejohnb">GitHub profile</a> · <a href="https://www.linkedin.com/in/colejohnb/">LinkedIn profile</a>
   </section>
 </main>

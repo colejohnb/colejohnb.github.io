@@ -94,6 +94,30 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
       </figure>
     </article>
 
+    <article class="case">
+      <div>
+        <h3>Building a data pipeline for graduate admissions</h3>
+        <p>I built a pipeline that collects, cleans, and stores graduate admissions records in PostgreSQL. The Flask dashboard uses RabbitMQ to queue refresh requests, and a Python worker runs the pipeline in the background so the dashboard stays responsive.</p>
+        <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
+        <p class="project-links">
+          <a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_6">App and worker source</a>
+          <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_6/README.md">Docker Compose README</a>
+          <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_7/ec2/EC2_DEPLOYMENT.md">EC2 deployment guide</a>
+        </p>
+        <ul class="tags"><li>PostgreSQL</li><li>RabbitMQ</li><li>Docker Compose</li><li>AWS</li></ul>
+      </div>
+      <figure>
+        <strong>What happens when someone requests a refresh?</strong>
+        <ol class="flow">
+          <li><b>Flask</b><br>Accepts the request</li>
+          <li><b>RabbitMQ</b><br>Queues the job</li>
+          <li><b>Python worker</b><br>Collects and cleans records</li>
+          <li><b>PostgreSQL</b><br>Stores the updated records</li>
+        </ol>
+        <figcaption>The dashboard can respond while the refresh runs in the background.</figcaption>
+      </figure>
+    </article>
+
     <article class="case" id="loan-defaults">
       <div>
         <h3>Building a dashboard to explore loan defaults</h3>
@@ -117,30 +141,6 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
           <div class="track" aria-hidden="true"><span id="retained-bar" class="fill" style="--value:100"></span></div>
         </div>
         <figcaption>Dropping all incomplete rows would remove all 36,639 recorded defaults. <a href="https://www.kaggle.com/datasets/yasserh/loan-default-dataset">Source dataset</a></figcaption>
-      </figure>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Building a data pipeline for graduate admissions</h3>
-        <p>I built a pipeline that collects, cleans, and stores graduate admissions records in PostgreSQL. The Flask dashboard uses RabbitMQ to queue refresh requests, and a Python worker runs the pipeline in the background so the dashboard stays responsive.</p>
-        <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
-        <p class="project-links">
-          <a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_6">App and worker source</a>
-          <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_6/README.md">Docker Compose README</a>
-          <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_7/ec2/EC2_DEPLOYMENT.md">EC2 deployment guide</a>
-        </p>
-        <ul class="tags"><li>PostgreSQL</li><li>RabbitMQ</li><li>Docker Compose</li><li>AWS</li></ul>
-      </div>
-      <figure>
-        <strong>What happens when someone requests a refresh?</strong>
-        <ol class="flow">
-          <li><b>Flask</b><br>Accepts the request</li>
-          <li><b>RabbitMQ</b><br>Queues the job</li>
-          <li><b>Python worker</b><br>Collects and cleans records</li>
-          <li><b>PostgreSQL</b><br>Stores the updated records</li>
-        </ol>
-        <figcaption>The dashboard can respond while the refresh runs in the background.</figcaption>
       </figure>
     </article>
   </section>

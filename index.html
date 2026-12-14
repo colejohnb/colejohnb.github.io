@@ -122,8 +122,8 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 
     <article class="case">
       <div>
-        <h3>Running dashboard data refreshes in the background</h3>
-        <p>I built a graduate admissions dashboard in Flask and moved slow data refreshes into a background worker. The web app queues the request and the worker handles collection and database updates.</p>
+        <h3>Building a data pipeline for graduate admissions</h3>
+        <p>I built a pipeline that collects, cleans, and stores graduate admissions records in PostgreSQL. The Flask dashboard uses RabbitMQ to queue refresh requests, and a Python worker runs the pipeline in the background so the dashboard stays responsive.</p>
         <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
         <p class="project-links">
           <a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_6">App and worker source</a>
@@ -137,7 +137,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
         <ol class="flow">
           <li><b>Flask</b><br>Accepts the request</li>
           <li><b>RabbitMQ</b><br>Queues the job</li>
-          <li><b>Python worker</b><br>Processes the update</li>
+          <li><b>Python worker</b><br>Collects and cleans records</li>
           <li><b>PostgreSQL</b><br>Stores the updated records</li>
         </ol>
         <figcaption>The dashboard can respond while the refresh runs in the background.</figcaption>

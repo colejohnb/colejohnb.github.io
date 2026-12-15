@@ -70,7 +70,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
     <div class="section-head"><h2 id="work-title">Selected projects</h2></div>
     <article class="case" id="neural-network">
       <div>
-        <h3>Building a neural network from scratch</h3>
+        <h3>A neural network from scratch in NumPy</h3>
         <p>I implemented backpropagation in NumPy and checked the math numerically. Then I fine-tuned DistilBERT and compared both models on the same 4,879 held-out admissions records. I excluded comments that could reveal the decision.</p>
         <p>DistilBERT caught more acceptances and made more false-positive acceptance predictions. I put the saved model behind a Flask form to verify that inference used the same preprocessing as training.</p>
         <p class="project-links">
@@ -96,7 +96,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 
     <article class="case">
       <div>
-        <h3>Building a data pipeline for graduate admissions</h3>
+        <h3>Automating graduate admissions updates with a data pipeline</h3>
         <p>I built a pipeline that collects, cleans, and stores graduate admissions records in PostgreSQL. The Flask dashboard uses RabbitMQ to queue refresh requests, and a Python worker runs the pipeline in the background so the dashboard stays responsive.</p>
         <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
         <p class="project-links">
@@ -121,7 +121,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
 
     <article class="case" id="loan-defaults">
       <div>
-        <h3>Building a dashboard to explore loan defaults</h3>
+        <h3>What happens when data cleaning drops every loan default?</h3>
         <p>I built a dashboard to explore default rates in a dataset of 148,670 loans. Interest-rate spread was missing for every record labeled as a default and present for every other record.</p>
         <p>I checked the original file and compared cleaning rules before interpreting borrower-level trends. The dataset captures one year and its collection process is unclear, so the result describes this dataset.</p>
         <p><a class="button" href="loan-defaults/">Open the Loan Default Explorer</a></p>

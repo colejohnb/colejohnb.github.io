@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore recorded defaults in a historical loan dataset by region, age, and loan amount. Compare the impact of different missing-data rules.">
+<meta name="description" content="Compare recorded loan default rates by loan amount, term, region, and borrower age, and see how missing-data filters change the sample.">
 <title>Loan Default Explorer | John Cole</title>
 <style>
 :root{color-scheme:light;--paper:#f5f5f0;--ink:#142522;--soft:#4c5d56;--green:#285e4a;--rule:#ccd7cf;--mint:#d8eee1;--dark:#142d27}
@@ -34,8 +34,41 @@ footer{margin-top:2.7rem;border-top:1px solid var(--rule)}footer .wrap{font-size
 <main class="wrap">
   <div class="hero">
     <h1>Loan Default Explorer</h1>
-    <p>Compare recorded default rates across borrower groups in a public dataset of 148,670 loan records from 2019. See how excluding incomplete records changes the result.</p>
+    <p>Compare recorded default rates by loan size and term, explore borrower groups, and see how missing-data filters change the sample of 148,670 loan records from 2019.</p>
   </div>
+  <section aria-labelledby="terms-title">
+    <h2 id="terms-title">Compare loan amounts within each term</h2>
+    <p>The recorded default rate fell 8.8 percentage points from the smallest to the largest loan-amount quartile for 360-month loans. For 181–359-month loans, the rates were nearly equal at 32.8% and 33.2%. Loans with 360-month terms accounted for about 82% of all records.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Default rates by loan term">
+      <table aria-label="Recorded default rates by loan term and amount">
+        <thead><tr><th scope="col">Loan term</th><th scope="col">Q1 · Lowest</th><th scope="col">Q2</th><th scope="col">Q3</th><th scope="col">Q4 · Highest</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">≤180 months</th>
+            <td><strong>27.0%</strong><span>1,789 / 6,634</span></td>
+            <td><strong>21.3%</strong><span>789 / 3,708</span></td>
+            <td><strong>18.9%</strong><span>475 / 2,509</span></td>
+            <td><strong>24.5%</strong><span>363 / 1,480</span></td>
+          </tr>
+          <tr>
+            <th scope="row">181–359 months</th>
+            <td><strong>32.8%</strong><span>1,351 / 4,116</span></td>
+            <td><strong>27.1%</strong><span>999 / 3,689</span></td>
+            <td><strong>27.1%</strong><span>860 / 3,178</span></td>
+            <td><strong>33.2%</strong><span>541 / 1,630</span></td>
+          </tr>
+          <tr>
+            <th scope="row">360 months</th>
+            <td><strong>30.2%</strong><span>8,315 / 27,551</span></td>
+            <td><strong>24.3%</strong><span>7,177 / 29,476</span></td>
+            <td><strong>21.8%</strong><span>6,912 / 31,648</span></td>
+            <td><strong>21.4%</strong><span>7,053 / 33,010</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Each cell shows the default rate and the number of defaults out of all records in that group. Amount quartiles use fixed cutoffs across the full dataset. This table covers all regions and excludes 41 records with missing terms.</p>
+  </section>
   <section aria-labelledby="segments-title">
     <h2 id="segments-title">Explore borrower groups</h2>
     <p>Choose a region to compare default rates by age and loan amount. The amount bands use quartiles calculated across the full dataset.</p>
@@ -50,15 +83,15 @@ footer{margin-top:2.7rem;border-top:1px solid var(--rule)}footer .wrap{font-size
     <p class="note">Each cell shows the default rate and the number of defaults out of all records in that group. Groups with fewer than 100 records are hidden. The table excludes records with missing ages.</p>
   </section>
   <section aria-labelledby="rules-title">
-    <h2 id="rules-title">See what changes when records are excluded</h2>
-    <p>These rules apply to the full dataset, independent of the region filter above.</p>
+    <h2 id="rules-title">How missing-data rules change the sample</h2>
+    <p>As a methodology check, compare how each rule changes the sample and its recorded default rate. These rules apply to the full dataset, independent of the region filter above.</p>
     <label for="rule">Records to include</label><select id="rule"></select>
     <dl class="metrics" aria-live="polite">
       <div><dt>Records retained</dt><dd id="count"></dd></div>
       <div><dt>Defaults retained</dt><dd id="defaults"></dd></div>
       <div><dt>Default rate</dt><dd id="rate"></dd></div>
     </dl>
-    <p class="note">Interest-rate spread was missing for every record labeled as a default. Requiring every field to be present therefore removes all recorded defaults.</p>
+    <p class="note">Requiring age, income, debt-to-income ratio, and credit score drops 16,320 of the 36,639 recorded defaults, lowering the observed rate from 24.6% to 16.3%. Requiring all fields drops every recorded default because all had missing interest-rate spreads.</p>
   </section>
   <section aria-labelledby="data-title">
     <h2 id="data-title">About the data</h2>

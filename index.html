@@ -36,9 +36,10 @@ figure strong{display:block;font-size:1.02rem}
 figcaption{color:var(--soft);font-size:.9rem;margin-top:.85rem}
 .bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .7rem;margin-top:.72rem;font-size:.93rem}
 .track{grid-column:1/-1;background:#e8eee8;height:.55rem;border-radius:99px}.fill{display:block;background:var(--green);height:100%;border-radius:inherit;width:calc(var(--value)*1%)}.fill.baseline{background:#779b8b}
-.switch{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-.switch button{border:1px solid var(--rule);border-radius:5px;background:white;color:var(--green);font:650 .875rem/1.3 system-ui;padding:.34rem .58rem;cursor:pointer}
-.switch button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:white}
+.term-comparison{width:100%;border-collapse:collapse;margin-top:.55rem;font-size:.94rem;font-variant-numeric:tabular-nums}
+.term-comparison th,.term-comparison td{padding:.55rem .3rem;text-align:right;border-bottom:1px solid var(--rule)}
+.term-comparison th:first-child{text-align:left}
+.term-comparison thead{color:var(--soft);font-size:.85rem}
 .flow{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;gap:.5rem;margin:.85rem 0 0}
 .flow li{background:#edf4ef;padding:.7rem;font-size:.925rem;border-radius:4px}
 .archive,.about{padding-top:clamp(3.1rem,7vw,5.8rem)}
@@ -94,55 +95,54 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
       </figure>
     </article>
 
-    <article class="case">
+    <article class="case" id="admissions-pipeline">
       <div>
-        <h3>Automating graduate admissions updates with a data pipeline</h3>
-        <p>I built a pipeline that collects, cleans, and stores graduate admissions records in PostgreSQL. The Flask dashboard uses RabbitMQ to queue refresh requests, and a Python worker runs the pipeline in the background so the dashboard stays responsive.</p>
-        <p>I tested the web and worker services, added readiness checks, and ran the four-service deployment on AWS EC2.</p>
+        <h3>From web scraping to graduate admissions analytics and predictions.</h3>
+        <p>I built a Flask dashboard that sends refresh requests to RabbitMQ. A Python worker runs the jobs in the background so the dashboard stays responsive. A data pull scrapes GradCafe, cleans the records and adds new results to PostgreSQL. A separate request recomputes the dashboard’s 11 admissions analyses.</p>
+        <p>I later used cleaned GradCafe records to train and evaluate a neural network I built in NumPy and a fine-tuned DistilBERT model. I served DistilBERT predictions through a Flask form that runs independently of dashboard refreshes. <a href="#neural-network">Compare the two models</a>.</p>
         <p class="project-links">
           <a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_6">App and worker source</a>
           <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_6/README.md">Docker Compose README</a>
           <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_7/ec2/EC2_DEPLOYMENT.md">EC2 deployment guide</a>
         </p>
-        <p><strong>Methods</strong> · Incremental data collection, URL deduplication, asynchronous job queues, transactional updates</p>
+        <p><strong>Methods</strong> · Incremental web scraping, data normalization, URL deduplication, background jobs, transactional updates</p>
         <ul class="tags"><li>PostgreSQL</li><li>RabbitMQ</li><li>Docker Compose</li><li>AWS</li></ul>
       </div>
       <figure>
-        <strong>What happens when someone requests a refresh?</strong>
+        <strong>How the dashboard stays current</strong>
         <ol class="flow">
-          <li><b>Flask</b><br>Accepts the request</li>
-          <li><b>RabbitMQ</b><br>Queues the job</li>
-          <li><b>Python worker</b><br>Collects and cleans records</li>
-          <li><b>PostgreSQL</b><br>Stores the updated records</li>
+          <li><b>Scrape and clean</b><br>Extract and standardize new GradCafe records</li>
+          <li><b>Update PostgreSQL</b><br>Insert new records and skip duplicate URLs</li>
+          <li><b>Recompute analytics</b><br>Refresh 11 admissions summaries on request</li>
+          <li><b>View results</b><br>Reload the dashboard to see the latest analysis</li>
         </ol>
-        <figcaption>The dashboard can respond while the refresh runs in the background.</figcaption>
       </figure>
     </article>
 
     <article class="case" id="loan-defaults">
       <div>
-        <h3>What happens when data cleaning drops every loan default?</h3>
-        <p>I built a dashboard to explore default rates in a dataset of 148,670 loans. Interest-rate spread was missing for every record labeled as a default and present for every other record.</p>
-        <p>I checked the original file and compared cleaning rules before interpreting borrower-level trends. The dataset captures one year and its collection process is unclear, so the result describes this dataset.</p>
+        <h3>The link between loan size and default varied by term.</h3>
+        <p>Among 148,670 loan records from 2019, the recorded default rate for 360-month loans fell from 30.2% in the smallest loan-amount quartile to 21.4% in the largest. For 181–359-month loans, the corresponding rates were nearly equal at 32.8% and 33.2%.</p>
+        <p>Loans with 360-month terms accounted for about 82% of the records. These comparisons describe associations in the 2019 dataset and don’t establish that loan size caused the differences.</p>
         <p><a class="button" href="loan-defaults/">Open the Loan Default Explorer</a></p>
         <p class="project-links">
           <a href="https://github.com/colejohnb/colejohnb.github.io/tree/main/loan-defaults">Dashboard source</a>
           <a href="https://github.com/colejohnb/colejohnb.github.io/blob/main/README.md#loan-default-explorer">Dashboard README</a>
           <a href="resources/consumer-lending-risk-timeline.pdf">Consumer lending risk timeline (PDF)</a>
         </p>
-        <p><strong>Methods</strong> · Missingness analysis by outcome, sensitivity analysis for excluding incomplete records, borrower segmentation</p>
+        <p><strong>Methods</strong> · Loan-amount quartiles, stratification by term, missing-data sensitivity analysis</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>Dash</li></ul>
       </div>
       <figure>
-        <strong>Default records retained</strong>
-        <div class="switch" aria-label="Data cleaning rule">
-          <button type="button" data-rule="original" aria-pressed="true">Original data</button>
-          <button type="button" data-rule="complete" aria-pressed="false">Complete records only</button>
-        </div>
-        <div class="bar-row" aria-live="polite"><span id="retained-label">Original data</span><b id="retained-count">36,639 / 36,639</b>
-          <div class="track" aria-hidden="true"><span id="retained-bar" class="fill" style="--value:100"></span></div>
-        </div>
-        <figcaption>Dropping all incomplete rows would remove all 36,639 recorded defaults. <a href="https://www.kaggle.com/datasets/yasserh/loan-default-dataset">Source dataset</a></figcaption>
+        <strong id="term-comparison-title">Recorded default rates by loan amount and term</strong>
+        <table class="term-comparison" aria-labelledby="term-comparison-title">
+          <thead><tr><th scope="col">Loan term</th><th scope="col">Smallest 25%</th><th scope="col">Largest 25%</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">360 months</th><td>30.2%</td><td>21.4%</td></tr>
+            <tr><th scope="row">181–359 months</th><td>32.8%</td><td>33.2%</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Loan-amount quartiles use the same cutoffs for every term. Ties make the groups slightly unequal.</figcaption>
       </figure>
     </article>
   </section>
@@ -155,7 +155,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
       <ul>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_12">Neural network</a>.</b> Implemented backpropagation in NumPy and verified its gradients numerically.</li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_13">Language model</a>.</b> Compared DistilBERT with the NumPy baseline and served predictions through Flask.</li>
-        <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_10">Loan dashboard</a>.</b> Showed how missing data changes the interpretation of default rates.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_10">Loan dashboard</a>.</b> Compared default rates by loan amount and term and measured how missing-data filters changed the overall rate.</li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_11">Experiment tracking</a>.</b> Tracked data, settings, and fitted models for a TF-IDF, PCA, and k-means pipeline so results could be traced to a run.</li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_9">Clustering</a>.</b> Vectorized graduate program names with TF-IDF, reduced the feature space with principal component analysis (PCA), and used k-means and elbow analysis to group similar programs.</li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_8">Data preparation</a>.</b> Audited missing values, outliers, and the effects of cleaning choices.</li>
@@ -197,23 +197,5 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
   </section>
 </main>
 <footer><div class="wrap"><span>John Cole</span><a href="#main">Back to top</a></div></footer>
-<script>
-const cleaningRules = {
-  original: { label: "Original data", count: "36,639 / 36,639", percent: 100 },
-  complete: { label: "Complete records only", count: "0 / 36,639", percent: 0 }
-};
-const buttons = document.querySelectorAll("[data-rule]");
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    const rule = cleaningRules[button.dataset.rule];
-    document.getElementById("retained-label").textContent = rule.label;
-    document.getElementById("retained-count").textContent = rule.count;
-    document.getElementById("retained-bar").style.setProperty("--value", rule.percent);
-    for (const item of buttons) {
-      item.setAttribute("aria-pressed", String(item === button));
-    }
-  });
-}
-</script>
 </body>
 </html>

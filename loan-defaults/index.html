@@ -36,14 +36,15 @@ footer{margin-top:2.7rem;border-top:1px solid var(--rule)}footer .wrap{font-size
 <main class="wrap">
   <div class="hero">
     <h1>Loan Default Explorer</h1>
-    <p>Compare recorded default rates by loan size and term, explore borrower groups, and see how missing-data filters change the sample of 148,670 loan records from 2019.</p>
+    <p><strong>2019 pre-pandemic dataset · 148,670 records</strong></p>
+    <p>Compare recorded default rates by loan size and term, explore borrower groups, and see how missing-data filters change the sample.</p>
   </div>
   <section aria-labelledby="terms-title">
-    <h2 id="terms-title">Compare loan amounts within each term</h2>
-    <p>The recorded default rate fell 8.8 percentage points from the smallest to the largest loan-amount quartile for 360-month loans. For 181–359-month loans, the rates were nearly equal at 32.8% and 33.2%. Loans with 360-month terms accounted for about 82% of all records.</p>
+    <h2 id="terms-title">The link between loan size and recorded default varied by term</h2>
+    <p>For 30-year loans, the recorded default rate fell from 30.2% in the bottom loan-amount quartile to 21.4% in the top quartile. For loans with terms of 181–359 months, the rates were nearly equal at 32.8% and 33.2%. Since 30-year loans made up 82% of the dataset, compare loans within similar terms before interpreting the overall rate.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Default rates by loan term">
       <table aria-label="Recorded default rates by loan term and amount">
-        <thead><tr><th scope="col">Loan term</th><th scope="col">Q1 · Lowest</th><th scope="col">Q2</th><th scope="col">Q3</th><th scope="col">Q4 · Highest</th></tr></thead>
+        <thead><tr><th scope="col">Loan term</th><th scope="col">Bottom quartile</th><th scope="col">Second quartile</th><th scope="col">Third quartile</th><th scope="col">Top quartile</th></tr></thead>
         <tbody>
           <tr>
             <th scope="row">≤180 months</th>
@@ -81,7 +82,7 @@ footer{margin-top:2.7rem;border-top:1px solid var(--rule)}footer .wrap{font-size
     <p id="region-status" aria-live="polite"></p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Default rates table">
       <table aria-label="Recorded default rates by age and loan amount">
-        <thead><tr><th scope="col">Age</th><th scope="col">Q1 · Lowest</th><th scope="col">Q2</th><th scope="col">Q3</th><th scope="col">Q4 · Highest</th></tr></thead>
+        <thead><tr><th scope="col">Age</th><th scope="col">Bottom quartile</th><th scope="col">Second quartile</th><th scope="col">Third quartile</th><th scope="col">Top quartile</th></tr></thead>
         <tbody id="segments"></tbody>
       </table>
     </div>

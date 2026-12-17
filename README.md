@@ -20,7 +20,7 @@ The site describes the course projects and illustrates their results. The case s
 
 Open [the live dashboard](https://colejohnb.github.io/loan-defaults/) or `loan-defaults/index.html` locally. Start with the loan term comparison, then use the region filter to explore recorded default rates by borrower age and loan-amount quartile. The record-inclusion control compares missing-data rules across the full dataset.
 
-Among 360-month loans, recorded defaults fell from 30.18% (8,315 of 27,551) in the lowest loan-amount quartile to 21.37% (7,053 of 33,010) in the highest. Among 181–359-month loans, the rates were 32.82% (1,351 of 4,116) and 33.19% (541 of 1,630). The amount cutoffs are fixed across all terms. Loans with 360-month terms accounted for about 82% of the 148,670 records. These are observed associations in the 2019 dataset.
+Among 360-month loans, recorded defaults fell from 30.18% (8,315 of 27,551) in the lowest loan-amount quartile to 21.37% (7,053 of 33,010) in the highest. Among 181–359-month loans, the rates were 32.82% (1,351 of 4,116) and 33.19% (541 of 1,630). The amount cutoffs are fixed across all terms. Loans with 360-month terms accounted for about 82% of the 148,670 records. These are observed associations in the pre-pandemic 2019 dataset.
 
 The [coursework analysis](https://github.com/colejohnb/jhu-python-coursework/tree/main/module_10) documents the pandas preparation and produces `reports/loan_terms_rates.csv`. The term table covers all regions and excludes 41 records with missing terms. The coursework labels the last band as ≥360 months, which consists entirely of 360-month loans in this dataset.
 

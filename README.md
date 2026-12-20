@@ -8,7 +8,7 @@ The three projects below cover admissions analytics, prediction and loan default
 | --- | --- |
 | [Loan default analysis](https://colejohnb.github.io/loan-defaults/) | An interactive explorer that shows how the relationship between loan amount and recorded default varied by term |
 | [Admissions prediction](https://colejohnb.github.io/#neural-network) | A neural network built in NumPy and a fine-tuned DistilBERT model evaluated on the same 4,879 held-out records, with Flask serving predictions |
-| [Admissions data pipeline](https://colejohnb.github.io/#admissions-pipeline) | Flask queues jobs through RabbitMQ. A Python worker scrapes GradCafe, cleans records and updates PostgreSQL or recomputes 11 dashboard analyses on request. I later trained and evaluated both models on cleaned GradCafe records. The Flask form serves DistilBERT predictions independently of dashboard refreshes. |
+| [Admissions data pipeline](https://colejohnb.github.io/#admissions-pipeline) | Flask queues jobs through RabbitMQ. A Python worker scrapes [The GradCafe](https://www.thegradcafe.com/), where graduate school applicants share application details and results, then cleans records and updates PostgreSQL or recomputes 11 dashboard analyses on request. I later trained and evaluated both models on the cleaned records. The Flask form serves DistilBERT predictions independently of dashboard refreshes. |
 
 ## Run the portfolio locally
 

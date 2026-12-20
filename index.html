@@ -98,8 +98,8 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
     <article class="case" id="admissions-pipeline">
       <div>
         <h3>From web scraping to graduate admissions analytics and predictions.</h3>
-        <p>I built a Flask dashboard that sends refresh requests to RabbitMQ. A Python worker runs the jobs in the background so the dashboard stays responsive. A data pull scrapes GradCafe, cleans the records and adds new results to PostgreSQL. A separate request recomputes the dashboard’s 11 admissions analyses.</p>
-        <p>I later used cleaned GradCafe records to train and evaluate a neural network I built in NumPy and a fine-tuned DistilBERT model. I served DistilBERT predictions through a Flask form that runs independently of dashboard refreshes. <a href="#neural-network">Compare the two models</a>.</p>
+        <p>I built a Flask dashboard that sends refresh requests to RabbitMQ. A Python worker runs the jobs in the background so the dashboard stays responsive. A data pull scrapes posts from <a href="https://www.thegradcafe.com/">The GradCafe</a>, where graduate school applicants share application details and admissions decisions. The worker cleans the records and adds new results to PostgreSQL. A separate request recomputes the dashboard’s 11 admissions analyses.</p>
+        <p>I later used those cleaned records to train and evaluate a neural network I built in NumPy and a fine-tuned DistilBERT model. I served DistilBERT predictions through a Flask form that runs independently of dashboard refreshes. <a href="#neural-network">Compare the two models</a>.</p>
         <p class="project-links">
           <a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_6">App and worker source</a>
           <a href="https://github.com/colejohnb/jhu-python-coursework/blob/main/module_6/README.md">Docker Compose README</a>
@@ -111,7 +111,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
       <figure>
         <strong>How the dashboard stays current</strong>
         <ol class="flow">
-          <li><b>Scrape and clean</b><br>Extract and standardize new GradCafe records</li>
+          <li><b>Scrape and clean</b><br>Extract and standardize new admissions records</li>
           <li><b>Update PostgreSQL</b><br>Insert new records and skip duplicate URLs</li>
           <li><b>Recompute analytics</b><br>Refresh 11 admissions summaries on request</li>
           <li><b>View results</b><br>Reload the dashboard to see the latest analysis</li>
@@ -168,7 +168,7 @@ summary{cursor:pointer;font-weight:700;color:var(--green)}
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_5">Software assurance</a>.</b> Tightened database permissions and verified secure query construction. <a href="https://colejohnb-jhu-software-concepts.readthedocs.io/en/latest/index.html">Read the Docs</a></li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_4">Testing and documentation</a>.</b> Tested application routes and automated checks in GitHub Actions.</li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_3">Database analysis</a>.</b> Loaded records into PostgreSQL and displayed SQL and ORM results in Flask.</li>
-        <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_2">Data collection</a>.</b> Turned saved GradCafe pages into structured records and verified extraction against the source.</li>
+        <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_2">Data collection</a>.</b> Turned saved pages from <a href="https://www.thegradcafe.com/">The GradCafe</a> into structured records and verified extraction against the source.</li>
         <li><b><a href="https://github.com/colejohnb/jhu-python-coursework/tree/main/module_1">Personal website</a>.</b> Built a Flask portfolio with a shared page layout. This public website runs in a browser without installing packages.
           <div class="project-links">
             <a href="https://github.com/colejohnb/colejohnb.github.io">Public portfolio repository</a>
